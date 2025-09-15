@@ -1,0 +1,64 @@
+// Pregunta 4: Inventario con sobrecarga y manejo de errores
+import java.util.ArrayList;
+
+class Producto {
+    String nombre;
+    double precio;
+    int cantidad;
+
+    public Producto(String nombre, double precio, int cantidad) {
+        this.nombre = nombre;
+        this.precio = precio;
+        this.cantidad = cantidad;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " - Precio: " + precio + " - Cantidad: " + cantidad;
+    }
+}
+
+class Inventario {
+    ArrayList<Producto> productos = new ArrayList<>();
+
+    // Solo nombre
+    public void agregarProducto(String nombre) {
+        productos.add(new Producto(nombre, 0.0, 0));
+    }
+
+    // Nombre y precio
+    public void agregarProducto(String nombre, double precio) {
+        if (precio < 0) {
+            System.out.println("Error: el precio no puede ser negativo.");
+            return;
+        }
+        productos.add(new Producto(nombre, precio, 0));
+    }
+
+    // Nombre, precio y cantidad
+    public void agregarProducto(String nombre, double precio, int cantidad) {
+        if (precio < 0 || cantidad < 0) {
+            System.out.println("Error: precio o cantidad no pueden ser negativos.");
+            return;
+        }
+        productos.add(new Producto(nombre, precio, cantidad));
+    }
+
+    public void mostrarInventario() {
+        System.out.println("Inventario:");
+        for (Producto p : productos) {
+            System.out.println(p);
+        }
+    }
+
+    public static void main(String[] args) {
+        Inventario inv = new Inventario();
+
+        inv.agregarProducto("Lapicero");
+        inv.agregarProducto("Cuaderno", 25.5);
+        inv.agregarProducto("Mochila", 150.0, 10);
+        inv.agregarProducto("Regla", -5.0, 3); // Error de validación
+
+        inv.mostrarInventario();
+    }
+}
